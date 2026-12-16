@@ -15,7 +15,7 @@ if (Test-Path -LiteralPath $manifest) {
     foreach ($item in $saved.PSObject.Properties) { $prev[$item.Name] = $item.Value }
 }
 
-$files = @('orquestador','z-desarrollo','z-diseno','z-integracion','z-qa','z-revision','z-seguimiento') |
+$files = @('orquestador','z-desarrollo','z-diseno','z-integracion','z-qa','z-revision','z-seguimiento','z-publico','z-analisis') |
     ForEach-Object { "agents/$_.md" }
 $files += 'skills/elegir-modelo/SKILL.md'
 $next = @{}

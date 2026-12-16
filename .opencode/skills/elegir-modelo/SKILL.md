@@ -81,7 +81,9 @@ Después, el rasgo del trabajo (esto mueve más la aguja que la categoría):
 3. Si es revisión o arquitectura → **un modelo distinto al que implementó**, y de gama igual o superior. Que el mismo cerebro se revise a sí mismo no sirve.
 4. Si hay costo de por medio → el de mejor **puntaje por costo** en la categoría (scatter del dashboard, columna costo/tarea). Regla práctica: no pagar 10× por 2 puntos.
 5. Empate técnico → gratis. Si la tarea va a durar más de media hora de agente → priorizá `long_agentic`, contexto grande y herramientas; ahí un modelo `-free` con límites te deja a mitad de camino.
-6. Variantes: `-fast` es el mismo cerebro, más rápido y barato → para lo mecánico. `[1m]` es el mismo modelo con contexto extendido → solo si de verdad hay que meter mucho material.
+6. No deduzcas el precio de `-fast` ni del nombre del modelo. Verifica la tarifa del proveedor conectado; sin tarifa, el costo es desconocido. `[1m]` solo si hace falta el contexto extendido.
+
+En Z, para lotes mecánicos de texto ya extraído y exclusivamente público o sintético, recomienda `z-publico` (`opencode/deepseek-v4.1-flash-free`) si el catálogo en vivo confirma disponibilidad y costo cero. No recibe archivos ni herramientas. Para investigar, contrastar fuentes o detectar vacíos, recomienda `z-analisis` (`openai/gpt-6.2-sol`), de solo lectura. No pases información privada a un modelo gratuito ni conviertas una tarea gratuita en consumo de pago sin autorización. No dupliques el trabajo en ambos modelos por defecto.
 
 **Subagente sí** cuando la tarea es paralelizable, exploratoria o de bajo riesgo (buscar archivos, inventariar, leer y resumir): mandala con el modelo económico y dejá el fuerte para lo que decide.
 
@@ -103,10 +105,10 @@ Prompt: <recordatorio de incluir en el prompt que renombre la sesión y registre
 Ejemplo lleno:
 
 ```
-Nombre de la sesión: Z · Skill elegir-modelo
-Modelo recomendado: opencode/deepseek-v4.1-flash-free · gratis y sobra para leer un dashboard y redactar una skill · Alternativa: openai/gpt-6.1-terra-fast
+Nombre de la sesión: Z · Clasificar texto público
+Modelo recomendado: opencode/deepseek-v4.1-flash-free · agrupar extractos públicos sin herramientas si hay cuota gratis · Alternativa: clasificación local
 Renombrar la sesión: tools.opencode.session.rename
-Prompt: Empezá renombrando la sesión a «Z · Skill elegir-modelo» con tools.opencode.session.rename; si la tarea deja pendientes, registralos en cerebro.tareas.
+Prompt: El orquestador renombra y gestiona el GTD. Al subagente envía solo los extractos públicos para clasificarlos, conservando sus fuentes.
 ```
 
 La razón va en una sola línea y dice **por qué ese y no otro**: gratis, mejor puntaje en la categoría, contexto, o que revisa a otro modelo.

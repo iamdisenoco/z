@@ -20,7 +20,7 @@ Caja de herramientas del estudio: **material de referencia** y **dashboards** en
 ├── pizarra/
 │   └── index.html          acceso a la pizarra Excalidraw local del agente
 ├── .opencode/
-│   ├── agents/              orquestador y seis especialistas
+│   ├── agents/              orquestador y ocho especialistas
 │   ├── opencode.json        agente inicial de Z
 │   ├── sincronizar.ps1      comparte los perfiles con otros repositorios
 │   └── skills/elegir-modelo/SKILL.md   skill: qué modelo usar en cada tarea
@@ -69,12 +69,16 @@ Abre Z y escribe el objetivo, por ejemplo: «En Making, revisa el cambio de Band
 | Perfil | Trabajo | Modelo configurado |
 |---|---|---|
 | `orquestador` | Coordinar y consolidar resultados y GTD | GPT-6.3 Astra |
+| `z-publico` | Ordenar texto público o sintético suministrado, sin herramientas | DeepSeek V4.1 Flash Free |
+| `z-analisis` | Investigar y contrastar fuentes, sin escribir | GPT-6.2 Sol |
 | `z-desarrollo`, `z-integracion` | Implementar y unir cambios en una copia aislada | GPT-6.3 Astra |
 | `z-diseno` | Interfaz y accesibilidad | Sonnet |
 | `z-revision` | Revisión independiente de solo lectura | Opus |
 | `z-qa`, `z-seguimiento` | Pruebas locales y conciliación de evidencias | GPT-6.1 Terra Fast |
 
 En OpenCode V2 las sesiones nuevas de Z usan `orquestador` por defecto. Una sesión existente conserva su agente y modelo; se puede elegir `orquestador` en el mismo hilo. Los hijos usan los modelos de sus perfiles. El registro en GTD depende de las skills y el acceso del equipo local.
+
+Se elige un rol por necesidad, sin pasar cada tarea por todos los modelos. La oferta gratuita de DeepSeek es temporal; se comprueba antes de delegar. El perfil no recibe datos privados. Sol no se presume gratuito: la tarifa o cuota depende del proveedor conectado. No se configura recarga ni sustitución de pago automática.
 
 **Para compartir con otros repositorios en Windows**, desde la raíz de Z:
 
