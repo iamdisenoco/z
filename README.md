@@ -20,6 +20,9 @@ Caja de herramientas del estudio: **material de referencia** y **dashboards** en
 ├── pizarra/
 │   └── index.html          acceso a la pizarra Excalidraw local del agente
 ├── .opencode/
+│   ├── agents/              orquestador y seis especialistas
+│   ├── opencode.json        agente inicial de Z
+│   ├── sincronizar.ps1      comparte los perfiles con otros repositorios
 │   └── skills/elegir-modelo/SKILL.md   skill: qué modelo usar en cada tarea
 └── README.md
 ```
@@ -58,6 +61,29 @@ Acceso a la pizarra Excalidraw que corre en la máquina, en `http://127.0.0.1:47
 | Skill | Qué hace | Ruta |
 |---|---|---|
 | `elegir-modelo` | Recomienda qué modelo de OpenCode usar en cada tarea (mínimo suficiente, gratis vs fuerte vs subagente) leyendo el dashboard de modelos | [`.opencode/skills/elegir-modelo/SKILL.md`](.opencode/skills/elegir-modelo/SKILL.md) |
+
+### 05 · Una sola conversación en OpenCode
+
+Abre Z y escribe el objetivo, por ejemplo: «En Making, revisa el cambio de Bandeja y prueba el menú móvil. Dime si hay bloqueos». El [orquestador](.opencode/agents/orquestador.md) organiza los frentes independientes, recibe los informes de sus hijos y responde en el mismo hilo. Puedes preguntar «¿cómo va?» o ajustar el alcance ahí. Las sesiones independientes abiertas anteriormente no se convierten en hijas.
+
+| Perfil | Trabajo | Modelo configurado |
+|---|---|---|
+| `orquestador` | Coordinar y consolidar resultados y GTD | GPT-6.3 Astra |
+| `z-desarrollo`, `z-integracion` | Implementar y unir cambios en una copia aislada | GPT-6.3 Astra |
+| `z-diseno` | Interfaz y accesibilidad | Sonnet |
+| `z-revision` | Revisión independiente de solo lectura | Opus |
+| `z-qa`, `z-seguimiento` | Pruebas locales y conciliación de evidencias | GPT-6.1 Terra Fast |
+
+En OpenCode V2 las sesiones nuevas de Z usan `orquestador` por defecto. Una sesión existente conserva su agente y modelo; se puede elegir `orquestador` en el mismo hilo. Los hijos usan los modelos de sus perfiles. El registro en GTD depende de las skills y el acceso del equipo local.
+
+**Para compartir con otros repositorios en Windows**, desde la raíz de Z:
+
+```powershell
+powershell -NoProfile -File .\.opencode\sincronizar.ps1
+opencode debug agents
+```
+
+El script copia solo estos perfiles y `elegir-modelo` al directorio de usuario de OpenCode. Conserva el agente inicial de cada otro proyecto. Repetir tras editar los originales. `-WhatIf` anticipa las operaciones y `-Retirar` quita solo las copias gestionadas. Ante cambios locales divergentes se detiene. Si la interfaz aún muestra el catálogo anterior, usa `/reload`.
 
 ## Diseño
 
