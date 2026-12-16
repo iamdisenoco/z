@@ -17,6 +17,8 @@ Caja de herramientas del estudio: **material de referencia** y **dashboards** en
 ├── modelos-ia/
 │   ├── index.html          comparador de modelos de IA de OpenCode
 │   └── actualizar-modelos.ps1
+├── pizarra/
+│   └── index.html          acceso a la pizarra Excalidraw local del agente
 └── README.md
 ```
 
@@ -44,6 +46,10 @@ Los archivos propios van en `assets/archivos/` y se enlazan con una ruta relativ
 | Página | Qué hace | Fuentes en vivo |
 |---|---|---|
 | [Modelos de IA](modelos-ia/index.html) | Qué modelo usar para cada tarea: puntajes, costo real por tarea y radar de 7 dimensiones | [LiveBench 2.0](https://livebench.ai), [models.dev](https://models.dev) |
+
+### 03 · Pizarra
+
+Acceso a la pizarra Excalidraw que corre en la máquina, en `http://127.0.0.1:47430`. El agente dibuja con el MCP `whiteboard` y el usuario puede dibujar encima. La página solo guarda el enlace en `localStorage`: el tablero no se publica y no hay backend en el sitio.
 
 ## Diseño
 
