@@ -19,6 +19,8 @@ Caja de herramientas del estudio: **material de referencia** y **dashboards** en
 │   └── actualizar-modelos.ps1
 ├── pizarra/
 │   └── index.html          acceso a la pizarra Excalidraw local del agente
+├── .opencode/
+│   └── skills/elegir-modelo/SKILL.md   skill: qué modelo usar en cada tarea
 └── README.md
 ```
 
@@ -50,6 +52,12 @@ Los archivos propios van en `assets/archivos/` y se enlazan con una ruta relativ
 ### 03 · Pizarra
 
 Acceso a la pizarra Excalidraw que corre en la máquina, en `http://127.0.0.1:47430`. El agente dibuja con el MCP `whiteboard` y el usuario puede dibujar encima. La página solo guarda el enlace en `localStorage`: el tablero no se publica y no hay backend en el sitio.
+
+### 04 · Skills
+
+| Skill | Qué hace | Ruta |
+|---|---|---|
+| `elegir-modelo` | Recomienda qué modelo de OpenCode usar en cada tarea (mínimo suficiente, gratis vs fuerte vs subagente) leyendo el dashboard de modelos | [`.opencode/skills/elegir-modelo/SKILL.md`](.opencode/skills/elegir-modelo/SKILL.md) |
 
 ## Diseño
 
