@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z · Modelos de IA — qué usar en cada tarea</title>
+<style>
+  :root{
+    --bg:#F3EAD7; --bg2:#EDE2CC; --paper:#F3EAD7; --card:#FBF6EA; --card2:#F1E7D2;
+    --line:#D9CBB3; --line2:#C4B49A;
+    --txt:#1F1A13; --dim:#6E6252; --dim2:#8C7F6C;
+    --acc:#C6472C; --acc2:#2E6E72; --mustard:#E2A72E;
+    --warn:#A9700A; --bad:#A8342A; --good:#5F7A3F; --free:#6B7A4C;
+    --mono:"Cascadia Mono","SF Mono",Consolas,ui-monospace,monospace;
+    --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --serif:"Palatino Linotype",Palatino,"Book Antiqua","Iowan Old Style",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1100px 520px at 8% -8%, rgba(226,167,46,.16) 0%, transparent 62%),
+      radial-gradient(900px 520px at 100% 4%, rgba(198,71,44,.09) 0%, transparent 58%),
+      radial-gradient(rgba(31,26,19,.08) 1px, transparent 1.2px);
+    background-size:auto,auto,24px 24px;
+    color:var(--txt);
+    font:16px/1.62 var(--sans);
+    font-weight:450;
+    letter-spacing:.002em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    padding:0 0 70px;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+  }
+  b,strong{font-weight:650}
+  a{color:var(--acc2);text-underline-offset:3px}
+  ::selection{background:var(--mustard);color:var(--txt)}
+  .wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,234,215,.91);
+    backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1.5px solid var(--txt);
+  }
+  .hrow{display:flex;align-items:center;gap:13px;padding:12px 24px;flex-wrap:wrap}
+  .back{
+    display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;
+    background:var(--card);border:1.5px solid var(--txt);color:var(--txt);text-decoration:none;font-size:18px;
+    transition:.15s;flex:none;box-shadow:2px 2px 0 rgba(31,26,19,.14);
+  }
+  .back:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--txt);background:var(--card2)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px;font-size:17.5px;flex:none}
+  .logo{
+    width:36px;height:36px;border-radius:9px;background:var(--txt);color:var(--paper);
+    display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;
+    transform:rotate(-3deg);box-shadow:3px 3px 0 var(--mustard);flex:none;
+  }
+  .brandtxt{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .brandsub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:4px;font-weight:500}
+  .live{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:500}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(95,122,63,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,122,63,.5)}70%{box-shadow:0 0 0 8px rgba(95,122,63,0)}100%{box-shadow:0 0 0 0 rgba(95,122,63,0)}}
+  .dot.load{background:var(--mustard);animation:none}
+  .dot.err{background:var(--bad);animation:none}
+  .spacer{flex:1}
+  button,select,input{font:inherit;color:var(--txt)}
+  .btn{
+    background:var(--card);border:1.5px solid var(--txt);border-radius:9px;padding:7px 13px;cursor:pointer;
+    transition:.15s;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+    font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    box-shadow:2px 2px 0 rgba(31,26,19,.14);
+  }
+  .btn:hover{background:var(--card2);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--txt)}
+  .btn:active{transform:translateY(1px);box-shadow:none}
+  .btn.primary{background:var(--txt);color:var(--paper);border-color:var(--txt);box-shadow:3px 3px 0 var(--mustard)}
+  .btn.primary:hover{background:#2B241B;box-shadow:4px 4px 0 var(--mustard)}
+  .seg{
+    display:flex;background:var(--card);border:1.5px solid var(--txt);border-radius:10px;padding:3px;gap:2px;
+    box-shadow:2px 2px 0 rgba(31,26,19,.1);
+  }
+  .seg button{
+    background:none;border:0;padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--dim);
+    font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;
+  }
+  .seg button:hover{color:var(--txt)}
+  .seg button.on{background:var(--txt);color:var(--paper);box-shadow:none}
+  select,input[type=search]{
+    background:var(--card);border:1.5px solid var(--txt);border-radius:9px;padding:7px 11px;font-size:13.5px;outline:none;
+  }
+  select:focus,input:focus{box-shadow:3px 3px 0 var(--mustard);transform:translate(-1px,-1px)}
+  .srcs{display:flex;gap:7px;flex-wrap:wrap;padding:0 24px 11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--dim2);font-weight:500}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
+  .pill b{color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:8.5px}
+  .pill.ok{border-color:#9DB07E;color:#4F6335}
+  .pill.bad{border-color:#D9A79E;color:#8E3423}
+
+  /* ---------- sections ---------- */
+  section{margin-top:44px;scroll-margin-top:120px}
+  h2{
+    font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);margin:0 0 6px;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:11px;font-weight:700;line-height:1.15;
+  }
+  h2 .num{
+    width:30px;height:30px;border-radius:50%;border:1.5px solid var(--txt);background:var(--card);
+    color:var(--acc);font-family:var(--mono);font-size:10.5px;font-weight:700;
+    display:grid;place-items:center;box-shadow:2px 2px 0 var(--mustard);flex:none;padding:0;
+  }
+  .sub{color:var(--dim);font-size:15px;margin:0 0 18px;line-height:1.6;max-width:86ch}
+  .card{background:var(--card);border:1.5px solid var(--txt);border-radius:16px;padding:20px;box-shadow:3px 3px 0 rgba(31,26,19,.12)}
+
+  /* reco cards */
+  .reco{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .rc{
+    background:var(--card);border:1.5px solid var(--txt);border-radius:14px;padding:16px;position:relative;
+    overflow:hidden;box-shadow:3px 3px 0 rgba(31,26,19,.12);transition:transform .16s,box-shadow .16s;
+  }
+  .rc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--txt)}
+  .rc::after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--acc),var(--mustard));border-right:1px solid var(--txt)}
+  .rc .tk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:650}
+  .rc .mdl{font-family:var(--serif);font-size:20px;font-weight:700;margin:7px 0 4px;letter-spacing:-.01em;line-height:1.15}
+  .rc .mt{font-size:13px;color:var(--dim);line-height:1.5}
+  .rc .row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .chip{font-family:var(--mono);font-size:10px;letter-spacing:.03em;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--line2);color:var(--dim)}
+  .chip.s{color:var(--paper);background:var(--txt);border-color:var(--txt);font-weight:700;font-size:12px}
+  .chip.free{color:#F7F1E3;background:var(--free);border-color:var(--free);font-weight:700}
+  .chip.est{color:#7A5200;border-color:#D8B76A;background:#F6E7BD}
+  .chip.pay{color:var(--dim)}
+  .runner{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line2);font-size:12px;color:var(--dim2)}
+  .runner b{color:var(--dim);font-weight:650}
+
+  /* charts */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:1080px){.grid2{grid-template-columns:1fr}}
+  .charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .charthead .t{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.01em}
+  .charthead .h{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2);font-weight:500}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  #radarChart svg{max-width:820px;margin:0 auto}
+  .lbl{font-size:12px;fill:var(--dim);font-weight:500;font-family:var(--sans)}
+  .lblb{font-size:13.5px;fill:var(--txt);font-weight:600;font-family:var(--sans)}
+  .val{font-size:12.5px;font-family:var(--mono);fill:var(--txt);font-weight:700}
+  .axis{stroke:var(--line2);stroke-width:1}
+  .gridl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+
+  /* table */
+  .table-wrap{overflow:auto;max-height:76vh;border:1.5px solid var(--txt);border-radius:14px;background:var(--card);box-shadow:3px 3px 0 rgba(31,26,19,.12)}
+  .table-wrap::-webkit-scrollbar{height:11px;width:11px}
+  .table-wrap::-webkit-scrollbar-track{background:var(--card2)}
+  .table-wrap::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px;border:2px solid var(--card2)}
+  .table-wrap::-webkit-scrollbar-thumb:hover{background:var(--dim2)}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-weight:500}
+  th,td{padding:9px 11px;text-align:right;white-space:nowrap}
+  th{
+    position:sticky;top:0;background:var(--txt);z-index:3;font-family:var(--mono);font-size:9.5px;
+    text-transform:uppercase;letter-spacing:.1em;color:var(--paper);border-bottom:1.5px solid var(--txt);
+    cursor:pointer;user-select:none;font-weight:600;
+  }
+  th:hover{color:var(--mustard)}
+  th.l,td.l{text-align:left}
+  td.l{position:sticky;left:0;background:var(--card);z-index:2}
+  th.l{left:0;z-index:4;background:var(--txt)}
+  tbody tr:hover td{background:var(--card2)}
+  tbody tr:hover td.l{background:var(--card2)}
+  tbody tr{border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  .mname{font-family:var(--serif);font-weight:700;color:var(--txt);font-size:15.5px;letter-spacing:-.01em}
+  .mprov{font-size:10.5px;color:var(--dim2);font-family:var(--mono);font-weight:500;letter-spacing:.02em}
+  .hm{border-radius:5px;padding:3px 8px;font-family:var(--mono);font-weight:700;font-size:12.5px;display:inline-block;min-width:44px;text-align:center}
+  .nul{color:var(--dim2);font-family:var(--mono)}
+  .tier{font-family:var(--mono);font-size:9.5px;padding:2.5px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--dim2);font-weight:600;letter-spacing:.02em}
+  .tier.e{color:#4F6335;border-color:#9DB07E;background:#EEF2E2}
+  .tier.l{color:#7A5200;border-color:#D8B76A;background:#F8ECC9}
+  .tier.n{color:#8E3423;border-color:#D9A79E;background:#F6E1DC}
+  .radbox{width:16px;height:16px;accent-color:var(--acc);cursor:pointer}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--dim2);margin-top:12px;font-weight:500;text-transform:uppercase}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;border:1px solid var(--txt)}
+  .empty{padding:40px;text-align:center;color:var(--dim2);font-size:14px}
+  .note{font-size:13px;color:var(--dim2);margin-top:14px;line-height:1.75}
+  .note code{background:var(--card2);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;font-family:var(--mono);font-size:11px;color:var(--txt)}
+  .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:7px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--mustard));transition:width .5s}
+  .spinner{width:13px;height:13px;border:2px solid var(--line2);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fade{animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px;border-radius:4px}
+
+  @media(max-width:1100px){
+    .brandtxt{font-size:18px}
+    .hrow{gap:10px}
+  }
+  @media(max-width:760px){
+    .wrap{padding:0 18px}
+    .hrow{padding:10px 18px}
+    .srcs{padding:0 18px 10px}
+    .brandsub{display:none}
+    .seg{max-width:100%;overflow-x:auto}
+    section{margin-top:36px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .dot,.spinner{animation:none}
+    *{transition:none!important}
+  }
+</style></head>
+<body>
+
+<header>
+  <div class="hrow">
+    <a class="back" href="../index.html" title="Volver al inicio">←</a>
+    <div class="brand"><span class="logo">Z</span><span class="brandtxt">Modelos de IA<span class="brandsub">OpenCode · LiveBench 2.0</span></span></div>
+    <div class="live" id="live"><span class="dot" id="dot"></span><span id="livetxt">cargando…</span></div>
+    <div class="spacer"></div>
+    <div class="seg" id="scopeSeg">
+      <button data-scope="mine" class="on">Mis modelos</button>
+      <button data-scope="zen">Catálogo OpenCode</button>
+      <button data-scope="top">Todos los proveedores</button>
+    </div>
+    <input type="search" id="q" placeholder="Buscar modelo…" style="width:170px">
+    <button class="btn" id="freeBtn">Solo gratis</button>
+    <button class="btn primary" id="refreshBtn">↻ Actualizar</button>
+  </div>
+  <div class="srcs" id="srcs"></div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="num">01</span> Qué modelo usar en cada tarea</h2>
+    <p class="sub">Mejor puntaje medido por LiveBench 2.0 dentro del alcance elegido. Se recalcula solo cada vez que entran datos nuevos.</p>
+    <div class="reco" id="reco"></div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Ranking por tarea</h2>
+    <div class="seg" id="taskSeg" style="margin-bottom:14px;flex-wrap:wrap"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="charthead">
+          <div class="t" id="barTitle">Top modelos</div>
+          <div class="h">puntaje 0–100</div>
+        </div>
+        <div id="barChart"></div>
+      </div>
+      <div class="card">
+        <div class="charthead">
+          <div class="t">Calidad vs costo real</div>
+          <div class="h">costo por tarea completada · eje X log</div>
+        </div>
+        <div id="scatterChart"></div>
+        <div class="legend">
+          <span><i style="background:#2E6E72"></i>de pago</span>
+          <span><i style="background:#6B7A4C"></i>gratis</span>
+          <span><i style="background:#E2A72E"></i>estimado por linaje</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Perfil completo del modelo</h2>
+    <p class="sub">Marcá hasta 3 modelos en la tabla (columna ◉) para compararlos en las 7 dimensiones.</p>
+    <div class="card">
+      <div class="charthead"><div class="t" id="radarTitle">Comparación</div><div class="h">7 dimensiones LiveBench 2.0</div></div>
+      <div id="radarChart"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Tabla completa</h2>
+    <p class="sub">Clic en los encabezados para ordenar. El color de cada celda es el puntaje.</p>
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="note" id="footnote"></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   FUENTES EN VIVO (todas con Access-Control-Allow-Origin: *)
+   - models.dev/api.json  → catálogo real que usa OpenCode (precio, contexto, capacidades)
+   - livebench.ai/data/*  → puntajes por tarea + costo real por tarea
+   ===================================================================== */
+const CFG = {
+  catalogUrl: "https://models.dev/api.json",
+  lbSite: "https://livebench.ai/",
+  lbFallback: ["20261025", "20261014"],
+  refreshMs: 5 * 60 * 1000,
+  catalogTtl: 30 * 60 * 1000,
+};
+
+const TASKS = [
+  { k: "coding",        label: "Código / bugs",  short: "Código",  hint: "Arreglar bugs de PRs reales en un repo congelado" },
+  { k: "long_agentic",  label: "Agentes largos", short: "Agentes", hint: "Trabajo de horas: apps, refactors, entregables" },
+  { k: "reasoning",     label: "Razonamiento",   short: "Razón.",  hint: "Lógica, matemática, problemas duros" },
+  { k: "browser",       label: "Navegador / UI", short: "Naveg.",  hint: "Tareas multi-paso en apps web reales" },
+  { k: "data_analysis", label: "Datos",          short: "Datos",   hint: "CSV, métricas, hojas de cálculo" },
+  { k: "research",      label: "Investigación",  short: "Invest.", hint: "Informes abiertos evaluados con rúbrica" },
+  { k: "design",        label: "Diseño / docs",  short: "Diseño",  hint: "Presentaciones, PDFs, layout" },
+];
+const TASKKEYS = TASKS.map(t => t.k);
+const TASKMAP = Object.fromEntries(TASKS.map(t => [t.k, t]));
+/* nombres de categoría tal como los publica categories.json */
+const WEIGHT_LABEL = {
+  long_agentic: "Long Agentic", coding: "Coding", reasoning: "Reasoning",
+  browser: "Browser", data_analysis: "Data Analysis", research: "Research", design: "Design",
+};
+
+/* Lista real de `opencode models` (15-dic-2026) */
+const MY_MODELS = [
+  "claude-agent/claude-fable-5[1m]", "claude-agent/haiku", "claude-agent/opus[1m]", "claude-agent/sonnet",
+  "ollama/qwen2.5-coder:7b", "ollama/qwen3-coder:30b", "openai/gpt-5.6-luna", "openai/gpt-5.6-luna-fast",
+  "openai/gpt-6-astra", "openai/gpt-6-astra-fast", "openai/gpt-6-luna", "openai/gpt-6-luna-fast",
+  "openai/gpt-6-sol", "openai/gpt-6-sol-fast", "openai/gpt-6.1-sol", "openai/gpt-6.1-sol-fast",
+  "openai/gpt-6.1-terra", "openai/gpt-6.1-terra-fast", "openai/gpt-6.2-astra", "openai/gpt-6.2-astra-fast",
+  "openai/gpt-6.2-sol", "openai/gpt-6.2-sol-fast", "openai/gpt-6.3-astra", "openai/gpt-6.3-astra-fast",
+  "opencode/big-pickle", "opencode/deepseek-v4.1-flash-free", "opencode/flint-v1.1-free", "opencode/hy4-flash-free",
+  "opencode/iceman-free", "opencode/mimo-v2.6-flash-free", "opencode/muse-ember-1.1-free", "opencode/nemotron-3.5-lightning-free",
+  "opencode/nemotron-3.5-super-vl-free", "opencode/subq-savant-1.4-free", "opencode/tidepool-alpha-free"
+];
+
+/* proveedor local → proveedor del catálogo models.dev */
+const PROV_MAP = { "claude-agent": "anthropic", "ollama": null };
+
+const TOP_PROVIDERS = ["anthropic","openai","google","deepseek","xai","moonshotai","zai","mistral","alibaba","meta","minimax","nvidia","opencode","amazon","cohere","stepfun","xiaomi","tencent","poolside","thinkingmachines"];
+
+const state = {
+  scope: "mine", task: "coding", query: "", freeOnly: false, sortKey: "score", sortDir: -1,
+  radar: [], data: null, loading: false, lastLoad: 0, nextAt: 0, lbRelease: null, errs: [],
+};
+
+/* ---------------------------- utils ---------------------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const f1 = n => (n == null || isNaN(n)) ? "—" : n.toFixed(1);
+const usd = n => {
+  if (n == null || isNaN(n)) return "—";
+  if (n === 0) return "$0";
+  if (n >= 100) return "$" + n.toFixed(0);
+  if (n >= 10) return "$" + n.toFixed(1);
+  if (n >= 1) return "$" + n.toFixed(2);
+  return "$" + n.toFixed(3);
+};
+const ctxFmt = n => !n ? "—" : n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + "M" : n >= 1000 ? Math.round(n / 1000) + "k" : String(n);
+const ago = ms => { const s = Math.round((Date.now() - ms) / 1000); return s < 5 ? "ahora" : s < 60 ? s + "s" : s < 3600 ? Math.round(s / 60) + "min" : Math.round(s / 3600) + "h"; };
+
+/* "gpt-6.2-sol-fast" y "claude-opus[1m]" son la misma inteligencia: no duplicar en rankings */
+const baseId = id => id.replace(/\[1m\]$/, "").replace(/-fast$/, "");
+function dedupeVariants(rows) {
+  const map = new Map();
+  for (const r of rows) {
+    const b = baseId(r.id), prev = map.get(b);
+    if (!prev) { map.set(b, r); continue; }
+    if (prev.id !== b && r.id === b) map.set(b, r); // preferir el modelo base sobre -fast / [1m]
+  }
+  return [...map.values()];
+}
+
+const BRAND = {
+  gpt: "GPT", glm: "GLM", deepseek: "DeepSeek", mimo: "MiMo", kimi: "Kimi", qwen: "Qwen", grok: "Grok",
+  claude: "Claude", gemini: "Gemini", mistral: "Mistral", nemotron: "Nemotron", minimax: "MiniMax",
+  llama: "Llama", muse: "Muse", subq: "SubQ", hy: "HY", iceman: "Iceman", flint: "Flint", tidepool: "Tidepool",
+  big: "Big", pickle: "Pickle", savant: "Savant", ember: "Ember", spark: "Spark", wonder: "Wonder",
+  sol: "Sol", terra: "Terra", astra: "Astra", luna: "Luna", argon: "Argon", opus: "Opus",
+  sonnet: "Sonnet", haiku: "Haiku", fable: "Fable", coder: "Coder", vl: "VL", nvfp4: "NVFP4",
+  free: "Free", preview: "Preview", omni: "Omni", codex: "Codex", max: "Max", pro: "Pro", flash: "Flash",
+};
+function pretty(id) {
+  let core = id.split("/").slice(1).join("/").replace(/\[1m\]$/, "");
+  const fast = /-fast$/.test(core);
+  if (fast) core = core.replace(/-fast$/, "");
+  const words = core.split(/[-:]/).filter(Boolean).map(w => {
+    const k = w.toLowerCase();
+    if (BRAND[k]) return BRAND[k];
+    if (/^\d+[a-z]+$/i.test(w)) return w.toUpperCase();        // 30b → 30B
+    if (/^[a-z]+[0-9]/.test(k)) return k.replace(/^([a-z]+)/, m => BRAND[m] || m[0].toUpperCase() + m.slice(1));
+    if (/^[0-9]/.test(w)) return w;                             // 6.2 → 6.2
+    return w[0].toUpperCase() + w.slice(1);
+  });
+  return words.join(" ").replace(/\s+\./g, ".")
+    .replace(/^(GPT|GLM|HY|Qwen|DeepSeek|MiMo|SubQ) (\d)/, "$1-$2")
+    + (fast ? " ·fast" : "") + (/\[1m\]/.test(id) ? " ·1M" : "");
+}
+
+/* nombre visible: el oficial del catálogo, con fallback al id */
+function displayName(id, entry) {
+  const prov = id.split("/")[0];
+  let n = (entry && entry.name && prov !== "claude-agent")
+    ? entry.name.replace(/\s*\((latest|preview|exp[a-z]*)\)$/i, "")
+    : pretty(id);
+  if (prov === "claude-agent" && !/^claude/i.test(n)) n = "Claude " + n;
+  if (/\[1m\]/.test(id) && !/1M/.test(n)) n += " ·1M";
+  if (/-fast$/.test(id) && !/fast/i.test(n)) n += " ·fast";
+  return n.trim();
+}
+
+/* --------------------- matching de benchmarks --------------------- */
+const STOP = new Set(["free", "fast", "preview", "beta", "experimental", "exp", "contributor", "unlimited", "latest", "1m", "ultra", "nvfp4"]);
+const norm = s => String(s).toLowerCase()
+  .replace(/\[1m\]/g, "").replace(/[^a-z0-9.]+/g, "-").replace(/\./g, "-")
+  .replace(/-+/g, "-").replace(/^-|-$/g, "");
+const isNum = t => /^\d+$/.test(t);
+const familyKey = n => n.split("-").filter(t => !isNum(t) && !STOP.has(t)).join("-");
+const rootKey = n => n.split("-").filter(t => !isNum(t) && !STOP.has(t)).slice(0, 2).join("-");
+/* tokens numéricos cortos = versión (6.1 → 6,1). Los de 3+ dígitos son fechas/snapshots. */
+const verNums = n => n.split("-").filter(t => isNum(t) && t.length <= 2).map(Number);
+const verVal = n => { const A = verNums(n); return A.reduce((acc, v, i) => acc + v / Math.pow(10, i), 0); };
+function cmpVer(a, b) {
+  const A = verNums(a), B = verNums(b), L = Math.max(A.length, B.length);
+  for (let i = 0; i < L; i++) { const x = A[i] ?? -1, y = B[i] ?? -1; if (x !== y) return x - y; }
+  return 0;
+}
+/* elige el benchmark más cercano en versión (y si empatan, el más conservador = más viejo) */
+function nearest(list, target) {
+  const tv = verVal(target);
+  return list.slice().sort((a, b) => {
+    const da = Math.abs(verVal(a.n) - tv), db = Math.abs(verVal(b.n) - tv);
+    if (Math.abs(da - db) > 1e-9) return da - db;
+    return verVal(a.n) - verVal(b.n);
+  })[0];
+}
+
+let LBIDX = null;
+function buildLbIndex(lb) {
+  const list = Object.keys(lb.scores).map(raw => {
+    const n = norm(raw);
+    return { raw, n, fam: familyKey(n), root: rootKey(n) };
+  });
+  LBIDX = { list, byNorm: new Map(list.map(o => [o.n, o])) };
+}
+
+function matchBench(name) {
+  if (!LBIDX) return { tier: 0 };
+  const n0 = norm(name);
+  // 1. exacto
+  const ex = LBIDX.byNorm.get(n0);
+  if (ex) return { tier: 3, src: ex.raw, kind: "exacto" };
+  // 2. snapshot con fecha al final (deepseek-v4.1-flash → deepseek-v4.1-flash-1017)
+  let dated = null;
+  for (const c of LBIDX.list) {
+    if (c.n.startsWith(n0 + "-")) {
+      const rest = c.n.slice(n0.length + 1);
+      // solo si el resto parece fecha/snapshot (3+ dígitos), no un salto de versión ("-5-2")
+      if (/^\d{3,}$/.test(rest) && (!dated || cmpVer(c.n, dated.n) > 0)) dated = c;
+    }
+  }
+  if (dated) return { tier: 3, src: dated.raw, kind: "misma versión" };
+  // 3. linaje: misma familia, la versión más cercana disponible
+  const fam = familyKey(n0);
+  let cands = LBIDX.list.filter(c => c.fam === fam && c.fam);
+  if (cands.length) {
+    const c = nearest(cands, n0);
+    return { tier: 2, src: c.raw, kind: "linaje ≈" };
+  }
+  // 4. misma raíz (2 tokens)
+  const root = rootKey(n0);
+  cands = LBIDX.list.filter(c => c.root === root && c.root);
+  if (cands.length) {
+    const c = nearest(cands, n0);
+    return { tier: 1, src: c.raw, kind: "aprox. marca" };
+  }
+  return { tier: 0 };
+}
+
+/* ---------------------------- fetching ---------------------------- */
+let CATALOG = null, CATALOG_AT = 0, LB = null, LB_AT = 0;
+
+async function txt(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(url + " → " + r.status);
+  return r.text();
+}
+function parseCsv(t) {
+  const lines = t.trim().split(/\r?\n/);
+  const head = lines[0].split(",").map(s => s.trim());
+  return lines.slice(1).map(l => {
+    const cells = l.split(",");
+    const o = {};
+    head.forEach((h, i) => o[h] = cells[i] === undefined ? "" : cells[i].trim());
+    return o;
+  });
+}
+
+async function getCatalog(force) {
+  if (!force && CATALOG && Date.now() - CATALOG_AT < CFG.catalogTtl) return CATALOG;
+  CATALOG = await fetch(CFG.catalogUrl).then(r => r.json());
+  CATALOG_AT = Date.now();
+  return CATALOG;
+}
+
+async function discoverRelease() {
+  try {
+    const html = await txt(CFG.lbSite);
+    const m = html.match(/static\/js\/main\.[a-z0-9]+\.js/);
+    if (!m) return null;
+    const js = await txt(new URL(m[0], CFG.lbSite).href);
+    const found = [...js.matchAll(/"(\d{8})"/g)].map(x => x[1]).sort();
+    return found.length ? found[found.length - 1] : null;
+  } catch { return null; }
+}
+
+async function getLiveBench(force) {
+  if (!force && LB && Date.now() - LB_AT < CFG.catalogTtl) return LB;
+  const cands = [...new Set([await discoverRelease(), ...CFG.lbFallback].filter(Boolean))];
+  let lastErr = null;
+  for (const rel of cands) {
+    const base = "https://livebench.ai/data/" + rel;
+    try {
+      const [csv, cats, cost] = await Promise.all([
+        txt(base + "/table.csv"), txt(base + "/categories.json"), txt(base + "/cost.csv").catch(() => ""),
+      ]);
+      const rows = parseCsv(csv).filter(r => r.model);
+      if (rows.length < 5) throw new Error("tabla vacía");
+      const scores = {}, costTask = {}, lbPrices = {};
+      for (const r of rows) {
+        const s = {};
+        TASKKEYS.forEach(k => { const v = parseFloat(r[k]); s[k] = isNaN(v) ? null : v; });
+        scores[r.model] = s;
+      }
+      if (cost) for (const r of parseCsv(cost)) {
+        if (!r.model) continue;
+        const c = {};
+        TASKKEYS.forEach(k => { const v = parseFloat(r[k]); c[k] = isNaN(v) ? null : v; });
+        costTask[r.model] = c;
+        const pin = parseFloat(r.input_price_per_million), pout = parseFloat(r.output_price_per_million);
+        if (!isNaN(pin) || !isNaN(pout)) lbPrices[r.model] = { in: pin || 0, out: pout || 0 };
+      }
+      let weights = {};
+      try { const cj = JSON.parse(cats); weights = cj._overall_weights || {}; } catch {}
+      LB = { release: rel, scores, costTask, lbPrices, weights, n: rows.length, at: Date.now() };
+      LB_AT = Date.now();
+      buildLbIndex(LB);
+      return LB;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("LiveBench no disponible");
+}
+
+/* ---------------------------- build ---------------------------- */
+function resolveEntry(cat, provider, key) {
+  const p = provider in PROV_MAP ? PROV_MAP[provider] : provider;
+  if (!p || !cat[p]) return null;
+  const prov = cat[p];
+  if (prov.models[key]) return prov.models[key];
+  if (provider === "claude-agent") {
+    // "haiku" / "opus" / "sonnet" / "fable-5" apuntan siempre a la última versión publicada
+    const base = key.replace(/\[1m\]$/, "").replace(/-fast$/, "");
+    const prefix = /^claude-/.test(base) ? base : "claude-" + base;
+    const cands = Object.entries(prov.models).filter(([k]) => k === prefix || k.startsWith(prefix + "-"));
+    if (cands.length) {
+      cands.sort((a, b) => String(b[1].release_date || "").localeCompare(String(a[1].release_date || "")));
+      return cands[0][1];
+    }
+  }
+  // intento difuso dentro del proveedor
+  const n0 = norm(key.replace(/-fast$/, ""));
+  for (const [k, m] of Object.entries(prov.models)) {
+    if (norm(k) === n0) return m;
+  }
+  return null;
+}
+
+function mkRow(id, entry, extra) {
+  const [provider, ...rest] = id.split("/");
+  const key = rest.join("/");
+  const isFree = /-free$|-free-/.test(key) || (entry && entry.cost && entry.cost.input === 0 && entry.cost.output === 0);
+  const price = entry && entry.cost ? { in: entry.cost.input, out: entry.cost.output } : null;
+  const benchName = (entry && entry.canonical_model_id)
+    ? entry.canonical_model_id.split("/").pop()
+    : (entry && entry.id) ? entry.id : key;
+  const mb = matchBench(benchName);
+  const lb = LB && mb.src ? LB.scores[mb.src] : null;
+  const costSrc = LB && mb.src ? LB.costTask[mb.src] : null;
+
+  let scores = null, costT = null;
+  if (lb) {
+    scores = lb;
+    if (costSrc) {
+      costT = { ...costSrc };
+      // si el benchmark es de otro modelo (linaje/aprox.), ajustar el costo por la diferencia de precio
+      if (mb.tier < 3 && price && LB.lbPrices && LB.lbPrices[mb.src]) {
+        const blend = p => 0.75 * (p.in || 0) + 0.25 * (p.out || 0);
+        const srcP = LB.lbPrices[mb.src], own = blend(price), ref = blend(srcP);
+        if (ref > 0 && own > 0) {
+          const ratio = own / ref;
+          TASKKEYS.forEach(k => { if (costT[k] != null) costT[k] = costT[k] * ratio; });
+        }
+      }
+    }
+  }
+  if (costT && isFree) costT = Object.fromEntries(TASKKEYS.map(k => [k, 0]));
+
+  const w = LB ? (LB.weights || {}) : {};
+  const wFor = k => w[WEIGHT_LABEL[k]] ?? 1;
+  let global = null;
+  if (scores) {
+    let num = 0, den = 0;
+    TASKKEYS.forEach(k => {
+      const v = scores[k];
+      if (v == null) return;
+      const ww = wFor(k);
+      num += v * ww; den += ww;
+    });
+    global = den ? num / den : null;
+  }
+
+  return {
+    id, provider, key,
+    name: displayName(id, entry),
+    display: extra && extra.display,
+    free: !!isFree,
+    price, ctx: entry && entry.limit ? entry.limit.context : null,
+    reasoning: !!(entry && entry.reasoning), tools: !!(entry && entry.tool_call),
+    status: entry ? entry.status : null,
+    release: entry ? entry.release_date : null,
+    scores, costT, global,
+    tier: mb.tier, src: mb.src, kind: mb.kind,
+    providerName: entry ? null : provider,
+  };
+}
+
+function build(cat, lb) {
+  const rows = [];
+  const seen = new Set();
+  const add = (id, entry) => { if (seen.has(id)) return; seen.add(id); rows.push(mkRow(id, entry)); };
+
+  if (state.scope === "mine") {
+    for (const id of MY_MODELS) {
+      const [p, ...r] = id.split("/");
+      const key = r.join("/");
+      add(id, resolveEntry(cat || {}, p, key));
+    }
+  } else if (state.scope === "zen") {
+    const prov = cat && cat["opencode"];
+    if (prov) for (const [k, m] of Object.entries(prov.models)) {
+      if (m.status === "deprecated") continue;
+      add("opencode/" + k, m);
+    }
+  } else {
+    for (const pid of TOP_PROVIDERS) {
+      const prov = cat && cat[pid];
+      if (!prov) continue;
+      for (const [k, m] of Object.entries(prov.models)) {
+        if (m.status === "deprecated") continue;
+        if (!m.tool_call) continue;
+        add(pid + "/" + k, m);
+      }
+    }
+  }
+  return rows;
+}
+
+/* ---------------------------- render ---------------------------- */
+function currentRows() {
+  let rows = (state.data || []).slice();
+  if (state.freeOnly) rows = rows.filter(r => r.free);
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    rows = rows.filter(r => (r.id + " " + r.name).toLowerCase().includes(q));
+  }
+  const k = state.sortKey;
+  rows.sort((a, b) => {
+    let va, vb;
+    if (k === "score") { va = a.scores ? a.scores[state.task] : null; vb = b.scores ? b.scores[state.task] : null; }
+    else if (k === "global") { va = a.global; vb = b.global; }
+    else if (TASKKEYS.includes(k)) { va = a.scores ? a.scores[k] : null; vb = b.scores ? b.scores[k] : null; }
+    else if (k === "cost") { va = a.costT ? a.costT[state.task] : null; vb = b.costT ? b.costT[state.task] : null; }
+    else if (k === "ctx") { va = a.ctx; vb = b.ctx; }
+    else if (k === "name") { return a.name.localeCompare(b.name) * state.sortDir; }
+    else { va = a[k]; vb = b[k]; }
+    const na = va == null || (typeof va === "number" && isNaN(va)), nb = vb == null || (typeof vb === "number" && isNaN(vb));
+    if (na && nb) return 0;
+    if (na) return 1;
+    if (nb) return -1;
+    return (va > vb ? 1 : va < vb ? -1 : 0) * state.sortDir;
+  });
+  return rows;
+}
+
+function heat(s) {
+  if (s == null) return "";
+  const hue = Math.max(0, Math.min(120, s * 1.2)).toFixed(1);
+  return `background:hsl(${hue} 62% 88%);color:hsl(${hue} 55% 23%)`;
+}
+
+function renderStatus() {
+  const dot = $("#dot"), t = $("#livetxt");
+  dot.className = "dot" + (state.loading ? " load" : state.errs.length ? " err" : "");
+  if (state.loading) t.textContent = "actualizando…";
+  else if (state.lastLoad) t.textContent = "en vivo · " + ago(state.lastLoad) + (state.nextAt ? " · próx. " + Math.max(0, Math.round((state.nextAt - Date.now()) / 1000)) + "s" : "");
+  else t.textContent = "sin datos";
+
+  const s = [];
+  s.push(`<span class="pill ${CATALOG ? "ok" : "bad"}"><b>models.dev</b> ${CATALOG ? "ok" : "error"}</span>`);
+  s.push(`<span class="pill ${LB ? "ok" : "bad"}"><b>LiveBench</b> ${LB ? "v" + LB.release.slice(0, 4) + "-" + LB.release.slice(4, 6) + "-" + LB.release.slice(6) + " · " + LB.n + " modelos" : "error"}</span>`);
+  const rows = currentRows();
+  const measured = rows.filter(r => r.tier >= 3).length;
+  const est = rows.filter(r => r.tier === 2).length;
+  s.push(`<span class="pill"><b>alcance</b> ${rows.length} modelos · ${measured} medidos · ${est} estimados · ${rows.length - measured - est} sin datos</span>`);
+  s.push(`<span class="pill"><b>costo</b> USD por tarea completada</span>`);
+  $("#srcs").innerHTML = s.join("");
+}
+
+function renderReco() {
+  const rows = dedupeVariants(currentRows().filter(r => r.scores && r.tier >= 2));
+  const el = $("#reco");
+  if (!rows.length) { el.innerHTML = `<div class="card empty">Sin benchmarks para este alcance.</div>`; return; }
+  el.innerHTML = TASKS.map(t => {
+    const ranked = rows.filter(r => r.scores[t.k] != null)
+      .sort((a, b) => b.scores[t.k] - a.scores[t.k] || (a.costT?.[t.k] ?? 1e9) - (b.costT?.[t.k] ?? 1e9));
+    if (!ranked.length) return "";
+    const w = ranked[0], r2 = ranked[1];
+    const cost = w.costT ? w.costT[t.k] : null;
+    return `<div class="rc fade">
+      <div class="tk">${esc(t.label)}</div>
+      <div class="mdl">${esc(w.name)}</div>
+      <div class="mt">${esc(t.hint)}</div>
+      <div class="row">
+        <span class="chip s">${f1(w.scores[t.k])}</span>
+        ${w.free ? `<span class="chip free">GRATIS</span>` : `<span class="chip">${usd(cost)}/tarea</span>`}
+        ${w.tier < 3 ? `<span class="chip est">${esc(w.kind)}</span>` : ""}
+      </div>
+      ${r2 ? `<div class="runner">2º <b>${esc(r2.name)}</b> · ${f1(r2.scores[t.k])}${r2.free ? " · gratis" : r2.costT ? " · " + usd(r2.costT[t.k]) : ""}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function renderBar() {
+  const t = TASKMAP[state.task];
+  $("#barTitle").textContent = "Top 12 · " + t.label;
+  const rows = dedupeVariants(currentRows().filter(r => r.scores && r.scores[state.task] != null))
+    .sort((a, b) => b.scores[state.task] - a.scores[state.task]).slice(0, 12);
+  if (!rows.length) { $("#barChart").innerHTML = `<div class="empty">Sin datos para esta tarea.</div>`; return; }
+  const W = 900, RH = 34, PADL = 276, PADR = 66, TOP = 10;
+  const H = rows.length * RH + TOP + 10;
+  const innerW = W - PADL - PADR;
+  let g = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  for (let i = 0; i <= 4; i++) {
+    const x = PADL + innerW * i / 4;
+    g += `<line class="gridl" x1="${x}" y1="${TOP - 4}" x2="${x}" y2="${H - 6}"/>`;
+    g += `<text class="lbl" x="${x}" y="${H + 10}" text-anchor="middle">${i * 25}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const y = TOP + i * RH;
+    const v = r.scores[state.task];
+    const w = Math.max(2, innerW * v / 100);
+    const col = r.free ? "#6B7A4C" : r.tier < 3 ? "#E2A72E" : "#2E6E72";
+    g += `<text class="lblb" x="${PADL - 12}" y="${y + 21}" text-anchor="end">${esc(r.name.length > 30 ? r.name.slice(0, 29) + "…" : r.name)}</text>`;
+    g += `<rect x="${PADL}" y="${y + 4}" width="${innerW}" height="${RH - 12}" rx="4" fill="#EADFC8"/>`;
+    g += `<rect x="${PADL}" y="${y + 4}" width="${w}" height="${RH - 12}" rx="4" fill="${col}" opacity="${r.free ? .78 : .9}"/>`;
+    g += `<text class="val" x="${PADL + w + 9}" y="${y + 21}">${f1(v)}</text>`;
+  });
+  g += `</svg>`;
+  $("#barChart").innerHTML = g;
+}
+
+function renderScatter() {
+  const t = state.task;
+  const all = currentRows().filter(r => r.scores && r.scores[t] != null && r.costT && r.costT[t] != null);
+  if (all.length < 2) { $("#scatterChart").innerHTML = `<div class="empty">Sin datos de costo suficientes.</div>`; return; }
+
+  const free = dedupeVariants(all.filter(r => !(r.costT[t] > 0)));
+  const paid = dedupeVariants(all.filter(r => r.costT[t] > 0))
+    .sort((a, b) => b.scores[t] - a.scores[t]).slice(0, 80);
+  const rows = [...paid, ...free];
+
+  const W = 900, H = 520, PADL = 60, PADR = 20, PADT = 20, PADB = 52;
+  const FREE_W = free.length ? 62 : 0;
+  const plotX0 = PADL + FREE_W + (free.length ? 14 : 0);
+  const iw = W - PADR - plotX0, ih = H - PADT - PADB;
+
+  const pMin = Math.min(...paid.map(r => r.costT[t]));
+  const pMax = Math.max(...paid.map(r => r.costT[t]), pMin * 10);
+  const d0 = Math.floor(Math.log10(pMin)), d1 = Math.ceil(Math.log10(pMax));
+  const X = c => plotX0 + (Math.log10(c) - d0) / Math.max(1, d1 - d0) * iw;
+
+  const sc = rows.map(r => r.scores[t]);
+  const y0 = Math.max(0, Math.floor(Math.min(...sc) / 10) * 10 - 4);
+  const y1 = Math.min(100, Math.ceil(Math.max(...sc) / 10) * 10 + 2);
+  const Y = s => PADT + ih - (s - y0) / Math.max(1, y1 - y0) * ih;
+
+  let g = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  for (let i = 0; i <= 5; i++) {
+    const yy = PADT + ih * i / 5, sv = y1 - (y1 - y0) * i / 5;
+    g += `<line class="gridl" x1="${plotX0}" y1="${yy}" x2="${W - PADR}" y2="${yy}"/>`;
+    g += `<text class="lbl" x="${PADL - 8}" y="${yy + 4}" text-anchor="end">${sv.toFixed(0)}</text>`;
+  }
+  for (let d = d0; d <= d1; d++) {
+    const v = Math.pow(10, d), xx = X(v);
+    if (xx < plotX0 - 1) continue;
+    g += `<line class="axis" x1="${xx}" y1="${PADT}" x2="${xx}" y2="${PADT + ih}" opacity=".55"/>`;
+    g += `<text class="lbl" x="${xx}" y="${H - 26}" text-anchor="middle">${usd(v)}</text>`;
+  }
+  g += `<text class="lbl" x="${(plotX0 + W - PADR) / 2}" y="${H - 6}" text-anchor="middle">USD por tarea completada (escala log)</text>`;
+
+  if (free.length) {
+    const fx = PADL + FREE_W / 2;
+    g += `<line x1="${plotX0 - 12}" y1="${PADT}" x2="${plotX0 - 12}" y2="${PADT + ih}" stroke="#C4B49A" stroke-dasharray="3 4"/>`;
+    g += `<text class="lbl" x="${fx}" y="${H - 26}" text-anchor="middle" style="fill:#6B7A4C">gratis</text>`;
+    free.forEach((r, i) => {
+      const jitter = (i % 3 - 1) * 13;
+      const cx = fx + jitter, cy = Y(r.scores[t]);
+      g += `<circle cx="${cx}" cy="${cy}" r="5" fill="#6B7A4C" fill-opacity=".85" stroke="#1F1A13" stroke-width=".9"/>`;
+    });
+  }
+  paid.forEach(r => {
+    const cx = X(r.costT[t]), cy = Y(r.scores[t]);
+    const col = r.tier < 3 ? "#E2A72E" : "#2E6E72";
+    g += `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${col}" fill-opacity=".9" stroke="#1F1A13" stroke-width=".9"/>`;
+  });
+
+  // etiquetas sin solaparse
+  const boxes = [];
+  const hits = b => boxes.some(o => Math.abs(o.x - b.x) < (o.w + b.w) / 2 + 5 && Math.abs(o.y - b.y) < 15);
+  rows.slice().sort((a, b) => b.scores[t] - a.scores[t]).slice(0, 7).forEach(r => {
+    const cx = r.costT[t] > 0 ? X(r.costT[t]) : PADL + FREE_W / 2;
+    const cy = Y(r.scores[t]);
+    const label = r.name.length > 24 ? r.name.slice(0, 23) + "…" : r.name;
+    const w = label.length * 7.6;
+    let box = null;
+    for (const dy of [-11, 14, -24, 27, -37, 40]) {
+      const cand = { x: cx, y: cy + dy, w };
+      if (!hits(cand)) { box = cand; break; }
+    }
+    if (!box) return;
+    boxes.push(box);
+    g += `<text class="lblb" x="${box.x}" y="${box.y}" text-anchor="middle" style="font-size:12px">${esc(label)}</text>`;
+  });
+  g += `</svg>`;
+  $("#scatterChart").innerHTML = g;
+}
+
+const PALETTE = ["#C6472C", "#2E6E72", "#E2A72E"];
+function renderRadar() {
+  const rows = currentRows();
+  let sel = state.radar.map(id => rows.find(r => r.id === id)).filter(Boolean);
+  if (!sel.length) sel = dedupeVariants(rows.filter(r => r.scores && r.global != null))
+    .sort((a, b) => b.global - a.global).slice(0, 3);
+  sel = sel.slice(0, 3);
+  $("#radarTitle").innerHTML = "Comparación · " + (sel.length ? sel.map(s => `<span style="color:${PALETTE[sel.indexOf(s)]}">${esc(s.name)}</span>`).join(" <span style='color:#8C7F6C'>vs</span> ") : "—");
+  if (!sel.length) { $("#radarChart").innerHTML = `<div class="empty">Sin datos.</div>`; return; }
+
+  const W = 900, H = 500, cx = W / 2, cy = H / 2 + 4, R = 168;
+  const N = TASKKEYS.length;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+  const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100];
+
+  let g = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
+  for (let ring = 1; ring <= 4; ring++) {
+    const v = ring * 25;
+    const pts = [];
+    for (let i = 0; i < N; i++) pts.push(pt(i, v).join(","));
+    g += `<polygon points="${pts.join(" ")}" fill="none" stroke="#D9CBB3" stroke-width="1"/>`;
+  }
+  for (let i = 0; i < N; i++) {
+    const [x, y] = pt(i, 100);
+    g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D9CBB3"/>`;
+    const [lx, ly] = pt(i, 117);
+    const anchor = Math.abs(lx - cx) < 12 ? "middle" : lx > cx ? "start" : "end";
+    g += `<text class="lblb" x="${lx}" y="${ly + 4}" text-anchor="${anchor}" style="font-size:15px">${esc(TASKMAP[TASKKEYS[i]].label)}</text>`;
+  }
+  sel.forEach((r, si) => {
+    const pts = TASKKEYS.map((k, i) => pt(i, r.scores && r.scores[k] != null ? r.scores[k] : 0));
+    const d = pts.map(p => p.join(",")).join(" ");
+    const c = PALETTE[si];
+    g += `<polygon points="${d}" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    pts.forEach(p => { g += `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="${c}"/>`; });
+  });
+  g += `</svg>`;
+  $("#radarChart").innerHTML = g;
+}
+
+function renderTable() {
+  const rows = currentRows();
+  const cols = [
+    { k: "name", label: "Modelo", l: true },
+    { k: "score", label: TASKMAP[state.task].short },
+    { k: "global", label: "Global" },
+    ...TASKS.filter(t => t.k !== state.task).map(t => ({ k: t.k, label: t.short })),
+    { k: "cost", label: "$/tarea" },
+    { k: "price", label: "$/1M" },
+    { k: "ctx", label: "Ctx" },
+    { k: "tier", label: "Confianza" },
+  ];
+  $("#thead").innerHTML = `<tr><th class="l" style="cursor:default">◉</th>${cols.map(c =>
+    `<th class="${c.l ? "l" : ""}" data-k="${c.k}">${esc(c.label)}${state.sortKey === c.k ? (state.sortDir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr>`;
+
+  $("#tbody").innerHTML = rows.map(r => {
+    const tierCls = r.tier >= 3 ? "e" : r.tier === 2 ? "l" : "n";
+    const tierTxt = r.tier >= 3 ? r.kind : r.tier === 2 ? r.kind : r.tier === 1 ? r.kind : "sin datos";
+    const cell = v => v == null ? `<span class="nul">—</span>` : `<span class="hm" style="${heat(v)}">${f1(v)}</span>`;
+    return `<tr>
+      <td class="l"><input class="radbox" type="checkbox" data-id="${esc(r.id)}" ${state.radar.includes(r.id) ? "checked" : ""}></td>
+      <td class="l">
+        <div class="mname">${esc(r.name)} ${r.free ? `<span class="chip free" style="font-size:9.5px;padding:1px 6px">GRATIS</span>` : ""}</div>
+        <div class="mprov">${esc(r.id)}</div>
+      </td>
+      <td>${cell(r.scores ? r.scores[state.task] : null)}</td>
+      <td>${cell(r.global)}</td>
+      ${TASKS.filter(t => t.k !== state.task).map(t => `<td>${cell(r.scores ? r.scores[t.k] : null)}</td>`).join("")}
+      <td class="${r.free ? "" : ""}" style="font-family:var(--mono);color:${r.free ? "var(--free)" : "var(--txt)"}">${r.free ? "0" : r.costT ? usd(r.costT[state.task]) : "—"}</td>
+      <td style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">${r.price ? usd(r.price.in) + "/" + usd(r.price.out) : "—"}</td>
+      <td style="font-family:var(--mono);color:var(--dim)">${ctxFmt(r.ctx)}</td>
+      <td><span class="tier ${tierCls}" title="${esc(r.src || "")}">${esc(tierTxt)}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="14" class="empty">Sin modelos.</td></tr>`;
+
+  $("#thead").querySelectorAll("th[data-k]").forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.k;
+      if (k === "name" || k === "tier") return;
+      if (state.sortKey === k) state.sortDir *= -1; else { state.sortKey = k; state.sortDir = -1; }
+      render();
+    };
+  });
+  $("#tbody").querySelectorAll(".radbox").forEach(cb => {
+    cb.onchange = () => {
+      const id = cb.dataset.id;
+      if (cb.checked) { state.radar = [...state.radar.filter(x => x !== id), id].slice(-3); }
+      else state.radar = state.radar.filter(x => x !== id);
+      renderRadar(); renderTable();
+    };
+  });
+}
+
+function renderFootnote() {
+  const src = LB ? LB.release : "—";
+  $("#footnote").innerHTML = `
+    <b style="color:var(--dim)">Cómo leer la confianza:</b>
+    <span class="tier e" style="margin:0 4px">exacto</span> el modelo está medido en LiveBench 2.0 ·
+    <span class="tier l" style="margin:0 4px">linaje ≈</span> no está medido, se usa la versión más cercana de su misma familia (valor estimado) ·
+    <span class="tier n" style="margin:0 4px">sin datos</span> no hay benchmark: decidí por precio/contexto o probalo vos.
+    <br>
+    <b style="color:var(--dim)">Fuentes:</b> puntajes y costo-por-tarea de <a href="https://livebench.ai" target="_blank">LiveBench 2.0</a> (release ${esc(src)}), precios/contexto/capacidades de <a href="https://models.dev" target="_blank">models.dev</a> — el mismo catálogo que usa OpenCode. La lista de "Mis modelos" salió de <code>opencode models</code>; para refrescarla corré <code>actualizar-modelos.ps1</code>.
+    <br>
+    <b style="color:var(--dim)">Nota:</b> el costo por tarea es lo que cuesta resolver una tarea completa de esa categoría (no por mensaje). Los modelos gratuitos figuran en $0 porque hoy no te cobran.
+  `;
+}
+
+function render() {
+  renderStatus();
+  renderReco();
+  renderBar();
+  renderScatter();
+  renderRadar();
+  renderTable();
+  renderFootnote();
+}
+
+/* ---------------------------- wiring ---------------------------- */
+function segTasks() {
+  $("#taskSeg").innerHTML = TASKS.map(t =>
+    `<button data-task="${t.k}" class="${state.task === t.k ? "on" : ""}">${esc(t.label)}</button>`).join("");
+  $("#taskSeg").querySelectorAll("button").forEach(b => {
+    b.onclick = () => { state.task = b.dataset.task; segTasks(); render(); };
+  });
+}
+$("#scopeSeg").querySelectorAll("button").forEach(b => {
+  b.onclick = async () => {
+    state.scope = b.dataset.scope;
+    state.radar = [];
+    $("#scopeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    await load(false);
+  };
+});
+$("#freeBtn").onclick = () => {
+  state.freeOnly = !state.freeOnly;
+  $("#freeBtn").classList.toggle("primary", state.freeOnly);
+  $("#freeBtn").textContent = state.freeOnly ? "Solo gratis ✓" : "Solo gratis";
+  render();
+};
+$("#q").oninput = e => { state.query = e.target.value.trim(); render(); };
+$("#refreshBtn").onclick = () => load(true);
+
+async function load(force) {
+  state.loading = true; state.errs = []; renderStatus();
+  const btn = $("#refreshBtn");
+  btn.innerHTML = `<span class="spinner"></span> actualizando`;
+  try {
+    const [cat, lb] = await Promise.all([
+      getCatalog(force).catch(e => { state.errs.push("models.dev"); return CATALOG; }),
+      getLiveBench(force).catch(e => { state.errs.push("LiveBench"); return LB; }),
+    ]);
+    state.data = build(cat, lb);
+    state.lastLoad = Date.now();
+    state.lbRelease = lb ? lb.release : null;
+  } catch (e) {
+    state.errs.push("datos");
+    console.error(e);
+  }
+  state.loading = false;
+  state.nextAt = Date.now() + CFG.refreshMs;
+  btn.innerHTML = `↻ Actualizar`;
+  render();
+}
+
+segTasks();
+load(false);
+setInterval(() => { if (state.lastLoad && Date.now() >= state.nextAt) load(true); }, 1000);
+setInterval(renderStatus, 1000);
+</script>
+</body>
+</html>

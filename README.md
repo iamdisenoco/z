@@ -1,0 +1,69 @@
+# Z
+
+Caja de herramientas del estudio: **material de referencia** y **dashboards** en un solo lugar.
+
+> Sitio público: https://iamdisenoco.github.io/z/
+> Local: `C:\Users\User\Z\index.html`
+
+## Estructura
+
+```
+/
+├── index.html              home: material de referencia + dashboards
+├── assets/
+│   └── archivos/           PDFs, imágenes y documentos propios
+├── data/
+│   └── referencias.js      catálogo del material (se edita sin tocar el diseño)
+├── modelos-ia/
+│   ├── index.html          comparador de modelos de IA de OpenCode
+│   └── actualizar-modelos.ps1
+└── README.md
+```
+
+## Secciones
+
+### 01 · Material de referencia
+
+Catálogo de tarjetas filtrable por tipo y texto. Cada ítem vive en `data/referencias.js`:
+
+```js
+{
+  titulo: "Nombre",
+  desc:   "Para qué sirve",
+  tipo:   "doc",            // doc | video | tool | template
+  icono:  "📘",
+  url:    "https://…",
+  tags:   ["tema"]
+}
+```
+
+Los archivos propios van en `assets/archivos/` y se enlazan con una ruta relativa.
+
+### 02 · Dashboards
+
+| Página | Qué hace | Fuentes en vivo |
+|---|---|---|
+| [Modelos de IA](modelos-ia/index.html) | Qué modelo usar para cada tarea: puntajes, costo real por tarea y radar de 7 dimensiones | [LiveBench 2.0](https://livebench.ai), [models.dev](https://models.dev) |
+
+## Diseño
+
+Base limpia y espaciosa (Apple/Notion) con lenguaje retro: papel crema, tinta negra, acento tomate y mostaza, serif editorial en títulos, bordes marcados, sombras duras y textura de papel. Sin frameworks ni build: HTML, CSS y JS planos.
+
+## Publicación
+
+El sitio se sirve con **GitHub Pages** desde la rama `main`. Para actualizar:
+
+```powershell
+cd C:\Users\User\Z
+git add -A
+git commit -m "…"
+git push
+```
+
+GitHub Pages reconstruye solo en menos de un minuto.
+
+## Notas
+
+- Los datos de los dashboards se consultan desde el navegador contra APIs públicas con CORS abierto: no hay backend.
+- La lista de "Mis modelos" sale de `opencode models`; se refresca con `modelos-ia/actualizar-modelos.ps1`.
+- Todo es relativo: la carpeta funciona igual desde el disco o desde la web.
