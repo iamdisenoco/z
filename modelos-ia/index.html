@@ -6,11 +6,11 @@
 <title>Z · Modelos de IA — qué usar en cada tarea</title>
 <style>
   :root{
-    --bg:#F3EAD7; --bg2:#EDE2CC; --paper:#F3EAD7; --card:#FBF6EA; --card2:#F1E7D2;
-    --line:#D9CBB3; --line2:#C4B49A;
-    --txt:#1F1A13; --dim:#6E6252; --dim2:#8C7F6C;
-    --acc:#C6472C; --acc2:#2E6E72; --mustard:#E2A72E;
-    --warn:#A9700A; --bad:#A8342A; --good:#5F7A3F; --free:#6B7A4C;
+    --bg:#F5EFE4; --bg2:#EDE5D6; --paper:#F5EFE4; --card:#FCF9F2; --card2:#F1E7D2;
+    --line:#E1D7C6; --line2:#D0C4B0;
+    --txt:#2A241C; --dim:#6F6353; --dim2:#8A7D6B;
+    --acc:#AE4A34; --acc2:#457074; --mustard:#D8B36A;
+    --warn:#A9700A; --bad:#A8342A; --good:#5F7A3F; --free:#64724C;
     --mono:"Cascadia Mono","SF Mono",Consolas,ui-monospace,monospace;
     --sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
     --serif:"Palatino Linotype",Palatino,"Book Antiqua","Iowan Old Style",Georgia,serif;
@@ -20,11 +20,8 @@
   html,body{margin:0;padding:0}
   body{
     background-color:var(--bg);
-    background-image:
-      radial-gradient(1100px 520px at 8% -8%, rgba(226,167,46,.16) 0%, transparent 62%),
-      radial-gradient(900px 520px at 100% 4%, rgba(198,71,44,.09) 0%, transparent 58%),
-      radial-gradient(rgba(31,26,19,.08) 1px, transparent 1.2px);
-    background-size:auto,auto,24px 24px;
+    background-image:radial-gradient(rgba(42,36,28,.04) 1px, transparent 1.2px);
+    background-size:26px 26px;
     color:var(--txt);
     font:16px/1.62 var(--sans);
     font-weight:450;
@@ -34,7 +31,7 @@
     padding:0 0 70px;
   }
   body::after{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     background-size:160px 160px;
   }
@@ -46,22 +43,22 @@
   /* ---------- header ---------- */
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(243,234,215,.91);
-    backdrop-filter:blur(14px) saturate(1.2);
-    border-bottom:1.5px solid var(--txt);
+    background:rgba(245,239,228,.92);
+    backdrop-filter:blur(14px) saturate(1.05);
+    border-bottom:1px solid var(--line2);
   }
   .hrow{display:flex;align-items:center;gap:13px;padding:12px 24px;flex-wrap:wrap}
   .back{
     display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;
-    background:var(--card);border:1.5px solid var(--txt);color:var(--txt);text-decoration:none;font-size:18px;
-    transition:.15s;flex:none;box-shadow:2px 2px 0 rgba(31,26,19,.14);
+    background:var(--card);border:1px solid var(--line2);color:var(--txt);text-decoration:none;font-size:18px;
+    transition:.15s;flex:none;box-shadow:0 1px 2px rgba(42,36,28,.06);
   }
-  .back:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--txt);background:var(--card2)}
+  .back:hover{border-color:var(--txt);background:var(--card2);box-shadow:0 3px 8px rgba(42,36,28,.08)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px;font-size:17.5px;flex:none}
   .logo{
     width:36px;height:36px;border-radius:9px;background:var(--txt);color:var(--paper);
     display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;
-    transform:rotate(-3deg);box-shadow:3px 3px 0 var(--mustard);flex:none;
+    flex:none;
   }
   .brandtxt{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1;letter-spacing:-.01em}
   .brandsub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:4px;font-weight:500}
@@ -73,18 +70,17 @@
   .spacer{flex:1}
   button,select,input{font:inherit;color:var(--txt)}
   .btn{
-    background:var(--card);border:1.5px solid var(--txt);border-radius:9px;padding:7px 13px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 13px;cursor:pointer;
     transition:.15s;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
     font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-    box-shadow:2px 2px 0 rgba(31,26,19,.14);
+    box-shadow:0 1px 2px rgba(42,36,28,.06);
   }
-  .btn:hover{background:var(--card2);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--txt)}
+  .btn:hover{background:var(--card2);border-color:var(--txt);box-shadow:0 3px 8px rgba(42,36,28,.08)}
   .btn:active{transform:translateY(1px);box-shadow:none}
-  .btn.primary{background:var(--txt);color:var(--paper);border-color:var(--txt);box-shadow:3px 3px 0 var(--mustard)}
-  .btn.primary:hover{background:#2B241B;box-shadow:4px 4px 0 var(--mustard)}
+  .btn.primary{background:var(--txt);color:var(--paper);border-color:var(--txt);box-shadow:none}
+  .btn.primary:hover{background:#332C22;box-shadow:none}
   .seg{
-    display:flex;background:var(--card);border:1.5px solid var(--txt);border-radius:10px;padding:3px;gap:2px;
-    box-shadow:2px 2px 0 rgba(31,26,19,.1);
+    display:flex;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;
   }
   .seg button{
     background:none;border:0;padding:6px 11px;border-radius:7px;cursor:pointer;color:var(--dim);
@@ -93,9 +89,9 @@
   .seg button:hover{color:var(--txt)}
   .seg button.on{background:var(--txt);color:var(--paper);box-shadow:none}
   select,input[type=search]{
-    background:var(--card);border:1.5px solid var(--txt);border-radius:9px;padding:7px 11px;font-size:13.5px;outline:none;
+    background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;font-size:13.5px;outline:none;
   }
-  select:focus,input:focus{box-shadow:3px 3px 0 var(--mustard);transform:translate(-1px,-1px)}
+  select:focus,input:focus{border-color:var(--txt);box-shadow:0 0 0 3px rgba(216,179,106,.3)}
   .srcs{display:flex;gap:7px;flex-wrap:wrap;padding:0 24px 11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--dim2);font-weight:500}
   .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:3px 10px}
   .pill b{color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:8.5px}
@@ -109,21 +105,21 @@
     display:flex;align-items:center;gap:11px;font-weight:700;line-height:1.15;
   }
   h2 .num{
-    width:30px;height:30px;border-radius:50%;border:1.5px solid var(--txt);background:var(--card);
+    width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);background:transparent;
     color:var(--acc);font-family:var(--mono);font-size:10.5px;font-weight:700;
-    display:grid;place-items:center;box-shadow:2px 2px 0 var(--mustard);flex:none;padding:0;
+    display:grid;place-items:center;flex:none;padding:0;
   }
   .sub{color:var(--dim);font-size:15px;margin:0 0 18px;line-height:1.6;max-width:86ch}
-  .card{background:var(--card);border:1.5px solid var(--txt);border-radius:16px;padding:20px;box-shadow:3px 3px 0 rgba(31,26,19,.12)}
+  .card{background:var(--card);border:1px solid var(--line2);border-radius:15px;padding:20px;box-shadow:0 1px 2px rgba(42,36,28,.04)}
 
   /* reco cards */
   .reco{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
   .rc{
-    background:var(--card);border:1.5px solid var(--txt);border-radius:14px;padding:16px;position:relative;
-    overflow:hidden;box-shadow:3px 3px 0 rgba(31,26,19,.12);transition:transform .16s,box-shadow .16s;
+    background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:16px;position:relative;
+    overflow:hidden;box-shadow:0 1px 2px rgba(42,36,28,.04);transition:transform .16s,box-shadow .16s;
   }
-  .rc:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--txt)}
-  .rc::after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--acc),var(--mustard));border-right:1px solid var(--txt)}
+  .rc:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(42,36,28,.07)}
+  .rc::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--acc),var(--mustard))}
   .rc .tk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:650}
   .rc .mdl{font-family:var(--serif);font-size:20px;font-weight:700;margin:7px 0 4px;letter-spacing:-.01em;line-height:1.15}
   .rc .mt{font-size:13px;color:var(--dim);line-height:1.5}
@@ -151,7 +147,7 @@
   .gridl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
 
   /* table */
-  .table-wrap{overflow:auto;max-height:76vh;border:1.5px solid var(--txt);border-radius:14px;background:var(--card);box-shadow:3px 3px 0 rgba(31,26,19,.12)}
+  .table-wrap{overflow:auto;max-height:76vh;border:1px solid var(--line2);border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(42,36,28,.04)}
   .table-wrap::-webkit-scrollbar{height:11px;width:11px}
   .table-wrap::-webkit-scrollbar-track{background:var(--card2)}
   .table-wrap::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px;border:2px solid var(--card2)}
@@ -160,7 +156,7 @@
   th,td{padding:9px 11px;text-align:right;white-space:nowrap}
   th{
     position:sticky;top:0;background:var(--txt);z-index:3;font-family:var(--mono);font-size:9.5px;
-    text-transform:uppercase;letter-spacing:.1em;color:var(--paper);border-bottom:1.5px solid var(--txt);
+    text-transform:uppercase;letter-spacing:.1em;color:var(--paper);border-bottom:1px solid var(--txt);
     cursor:pointer;user-select:none;font-weight:600;
   }
   th:hover{color:var(--mustard)}
@@ -192,7 +188,7 @@
   .fade{animation:fade .35s ease}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-  :focus-visible{outline:2.5px solid var(--acc);outline-offset:2px;border-radius:4px}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 
   @media(max-width:1100px){
     .brandtxt{font-size:18px}
@@ -258,9 +254,9 @@
         </div>
         <div id="scatterChart"></div>
         <div class="legend">
-          <span><i style="background:#2E6E72"></i>de pago</span>
-          <span><i style="background:#6B7A4C"></i>gratis</span>
-          <span><i style="background:#E2A72E"></i>estimado por linaje</span>
+          <span><i style="background:#457074"></i>de pago</span>
+          <span><i style="background:#64724C"></i>gratis</span>
+          <span><i style="background:#D8B36A"></i>estimado por linaje</span>
         </div>
       </div>
     </div>
@@ -695,7 +691,7 @@ function currentRows() {
 function heat(s) {
   if (s == null) return "";
   const hue = Math.max(0, Math.min(120, s * 1.2)).toFixed(1);
-  return `background:hsl(${hue} 62% 88%);color:hsl(${hue} 55% 23%)`;
+  return `background:hsl(${hue} 40% 91%);color:hsl(${hue} 38% 27%)`;
 }
 
 function renderStatus() {
@@ -759,9 +755,9 @@ function renderBar() {
     const y = TOP + i * RH;
     const v = r.scores[state.task];
     const w = Math.max(2, innerW * v / 100);
-    const col = r.free ? "#6B7A4C" : r.tier < 3 ? "#E2A72E" : "#2E6E72";
+    const col = r.free ? "#64724C" : r.tier < 3 ? "#D8B36A" : "#457074";
     g += `<text class="lblb" x="${PADL - 12}" y="${y + 21}" text-anchor="end">${esc(r.name.length > 30 ? r.name.slice(0, 29) + "…" : r.name)}</text>`;
-    g += `<rect x="${PADL}" y="${y + 4}" width="${innerW}" height="${RH - 12}" rx="4" fill="#EADFC8"/>`;
+    g += `<rect x="${PADL}" y="${y + 4}" width="${innerW}" height="${RH - 12}" rx="4" fill="#EFE6D5"/>`;
     g += `<rect x="${PADL}" y="${y + 4}" width="${w}" height="${RH - 12}" rx="4" fill="${col}" opacity="${r.free ? .78 : .9}"/>`;
     g += `<text class="val" x="${PADL + w + 9}" y="${y + 21}">${f1(v)}</text>`;
   });
@@ -810,18 +806,18 @@ function renderScatter() {
 
   if (free.length) {
     const fx = PADL + FREE_W / 2;
-    g += `<line x1="${plotX0 - 12}" y1="${PADT}" x2="${plotX0 - 12}" y2="${PADT + ih}" stroke="#C4B49A" stroke-dasharray="3 4"/>`;
-    g += `<text class="lbl" x="${fx}" y="${H - 26}" text-anchor="middle" style="fill:#6B7A4C">gratis</text>`;
+    g += `<line x1="${plotX0 - 12}" y1="${PADT}" x2="${plotX0 - 12}" y2="${PADT + ih}" stroke="#D0C4B0" stroke-dasharray="3 4"/>`;
+    g += `<text class="lbl" x="${fx}" y="${H - 26}" text-anchor="middle" style="fill:#64724C">gratis</text>`;
     free.forEach((r, i) => {
       const jitter = (i % 3 - 1) * 13;
       const cx = fx + jitter, cy = Y(r.scores[t]);
-      g += `<circle cx="${cx}" cy="${cy}" r="5" fill="#6B7A4C" fill-opacity=".85" stroke="#1F1A13" stroke-width=".9"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="5" fill="#64724C" fill-opacity=".85" stroke="#2A241C" stroke-width=".9"/>`;
     });
   }
   paid.forEach(r => {
     const cx = X(r.costT[t]), cy = Y(r.scores[t]);
-    const col = r.tier < 3 ? "#E2A72E" : "#2E6E72";
-    g += `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${col}" fill-opacity=".9" stroke="#1F1A13" stroke-width=".9"/>`;
+    const col = r.tier < 3 ? "#D8B36A" : "#457074";
+    g += `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${col}" fill-opacity=".9" stroke="#2A241C" stroke-width=".9"/>`;
   });
 
   // etiquetas sin solaparse
@@ -845,14 +841,14 @@ function renderScatter() {
   $("#scatterChart").innerHTML = g;
 }
 
-const PALETTE = ["#C6472C", "#2E6E72", "#E2A72E"];
+const PALETTE = ["#AE4A34", "#457074", "#D8B36A"];
 function renderRadar() {
   const rows = currentRows();
   let sel = state.radar.map(id => rows.find(r => r.id === id)).filter(Boolean);
   if (!sel.length) sel = dedupeVariants(rows.filter(r => r.scores && r.global != null))
     .sort((a, b) => b.global - a.global).slice(0, 3);
   sel = sel.slice(0, 3);
-  $("#radarTitle").innerHTML = "Comparación · " + (sel.length ? sel.map(s => `<span style="color:${PALETTE[sel.indexOf(s)]}">${esc(s.name)}</span>`).join(" <span style='color:#8C7F6C'>vs</span> ") : "—");
+  $("#radarTitle").innerHTML = "Comparación · " + (sel.length ? sel.map(s => `<span style="color:${PALETTE[sel.indexOf(s)]}">${esc(s.name)}</span>`).join(" <span style='color:#8A7D6B'>vs</span> ") : "—");
   if (!sel.length) { $("#radarChart").innerHTML = `<div class="empty">Sin datos.</div>`; return; }
 
   const W = 900, H = 500, cx = W / 2, cy = H / 2 + 4, R = 168;
@@ -865,11 +861,11 @@ function renderRadar() {
     const v = ring * 25;
     const pts = [];
     for (let i = 0; i < N; i++) pts.push(pt(i, v).join(","));
-    g += `<polygon points="${pts.join(" ")}" fill="none" stroke="#D9CBB3" stroke-width="1"/>`;
+    g += `<polygon points="${pts.join(" ")}" fill="none" stroke="#E1D7C6" stroke-width="1"/>`;
   }
   for (let i = 0; i < N; i++) {
     const [x, y] = pt(i, 100);
-    g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D9CBB3"/>`;
+    g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E1D7C6"/>`;
     const [lx, ly] = pt(i, 117);
     const anchor = Math.abs(lx - cx) < 12 ? "middle" : lx > cx ? "start" : "end";
     g += `<text class="lblb" x="${lx}" y="${ly + 4}" text-anchor="${anchor}" style="font-size:15px">${esc(TASKMAP[TASKKEYS[i]].label)}</text>`;

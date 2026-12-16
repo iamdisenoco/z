@@ -47,7 +47,7 @@ Los archivos propios van en `assets/archivos/` y se enlazan con una ruta relativ
 
 ## Diseño
 
-Base limpia y espaciosa (Apple/Notion) con lenguaje retro: papel crema, tinta negra, acento tomate y mostaza, serif editorial en títulos, bordes marcados, sombras duras y textura de papel. Sin frameworks ni build: HTML, CSS y JS planos.
+Base limpia y espaciosa (Apple/Notion) con un retro contenido: papel crema, tinta cálida, acentos tomate/mostaza/oliva atenuados, serif editorial en títulos, bordes finos, sombras suaves y textura de papel apenas perceptible. Sin frameworks ni build: HTML, CSS y JS planos.
 
 ## Publicación
 
