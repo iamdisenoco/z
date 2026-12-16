@@ -134,6 +134,7 @@
 
   /* charts */
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2.single{grid-template-columns:1fr}
   @media(max-width:1080px){.grid2{grid-template-columns:1fr}}
   .charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
   .charthead .t{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.01em}
@@ -239,21 +240,21 @@
   <section>
     <h2><span class="num">02</span> Ranking por tarea</h2>
     <div class="seg" id="taskSeg" style="margin-bottom:14px;flex-wrap:wrap"></div>
-    <div class="grid2">
-      <div class="card">
+    <div class="grid2" id="rankGrid">
+      <div class="card" id="barCard">
         <div class="charthead">
           <div class="t" id="barTitle">Top modelos</div>
           <div class="h">puntaje 0–100</div>
         </div>
         <div id="barChart"></div>
       </div>
-      <div class="card">
+      <div class="card" id="costCard">
         <div class="charthead">
-          <div class="t">Calidad vs costo real</div>
-          <div class="h">costo por tarea completada · eje X log</div>
+          <div class="t" id="scatterTitle">Calidad vs costo real</div>
+          <div class="h" id="scatterSub">costo por tarea completada · eje X log</div>
         </div>
         <div id="scatterChart"></div>
-        <div class="legend">
+        <div class="legend" id="scatterLegend">
           <span><i style="background:#457074"></i>de pago</span>
           <span><i style="background:#64724C"></i>gratis</span>
           <span><i style="background:#D8B36A"></i>estimado por linaje</span>
@@ -768,7 +769,17 @@ function renderBar() {
 function renderScatter() {
   const t = state.task;
   const all = currentRows().filter(r => r.scores && r.scores[t] != null && r.costT && r.costT[t] != null);
-  if (all.length < 2) { $("#scatterChart").innerHTML = `<div class="empty">Sin datos de costo suficientes.</div>`; return; }
+
+  // Con "Solo gratis" no queda ningún modelo pago: el eje de costo no aplica
+  // (la escala logarítmica se volvía infinita y colgaba la página). Se oculta la
+  // tarjeta y el ranking de la izquierda ocupa todo el ancho.
+  const onlyFree = all.length > 0 && all.every(r => !(r.costT[t] > 0));
+  $("#costCard").style.display = onlyFree ? "none" : "";
+  $("#rankGrid").classList.toggle("single", onlyFree);
+  if (onlyFree || all.length < 2) {
+    $("#scatterChart").innerHTML = onlyFree ? "" : `<div class="empty">Sin datos de costo suficientes.</div>`;
+    return;
+  }
 
   const free = dedupeVariants(all.filter(r => !(r.costT[t] > 0)));
   const paid = dedupeVariants(all.filter(r => r.costT[t] > 0))
@@ -776,6 +787,7 @@ function renderScatter() {
   const rows = [...paid, ...free];
 
   const W = 900, H = 520, PADL = 60, PADR = 20, PADT = 20, PADB = 52;
+
   const FREE_W = free.length ? 62 : 0;
   const plotX0 = PADL + FREE_W + (free.length ? 14 : 0);
   const iw = W - PADR - plotX0, ih = H - PADT - PADB;
